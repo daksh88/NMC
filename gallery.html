@@ -9,13 +9,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Outfit:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="gallery-styles.css">
 </head>
 <body>
     <!-- CUSTOM CURSOR -->
     <div id="cursor" class="custom-cursor"></div>
     <div id="cursor-follower" class="cursor-follower"></div>
 
-    <!-- NAVBAR (Simplified) -->
+    <!-- NAVBAR -->
     <nav id="navbar" class="navbar scrolled">
         <div class="nav-container">
             <a href="index.html" class="nav-logo" id="nav-logo">
@@ -24,122 +25,264 @@
             <div class="nav-links" id="nav-links" style="display:flex;">
                 <a href="index.html" class="nav-link" data-magnetic>&larr; Back to Home</a>
             </div>
-            <a href="index.html#contact" class="nav-cta" data-magnetic style="text-decoration:none;">
+            <button class="nav-cta" id="nav-cta-btn" data-magnetic>
                 <span>Get Quote</span>
                 <div class="btn-ripple"></div>
-            </a>
+            </button>
         </div>
     </nav>
 
-    <!-- GALLERY HEADER -->
-    <header class="gallery-header section" style="padding-top: 150px; text-align: center;">
+    <!-- 3D FLOATING PARTICLES CANVAS -->
+    <canvas id="gallery-particles"></canvas>
+
+    <!-- GALLERY HERO HEADER -->
+    <header class="gl-hero section" id="gallery-hero">
+        <div class="gl-hero-bg">
+            <div class="gl-orb gl-orb-1"></div>
+            <div class="gl-orb gl-orb-2"></div>
+            <div class="gl-orb gl-orb-3"></div>
+            <div class="gl-grid-lines"></div>
+        </div>
         <div class="container">
             <div class="section-label" style="justify-content: center;"><span class="label-line"></span><span>Portfolio</span></div>
-            <h1 class="section-title reveal-up" style="font-size: clamp(40px, 8vw, 80px); margin-bottom: 20px;">Our <em>Gallery</em></h1>
-            <p class="hero-subtitle reveal-up" style="max-width: 600px; margin: 0 auto;">Explore our finest projects across India. From luxury villas and modern apartments to premium interiors and institutional buildings.</p>
+            <h1 class="gl-hero-title" id="gl-title">
+                <span class="gl-title-line"><span class="gl-title-word">Our</span></span>
+                <span class="gl-title-line"><span class="gl-title-word gl-title-accent">Gallery</span></span>
+            </h1>
+            <p class="gl-hero-sub">Explore our finest projects — luxury villas, modern interiors, and institutional buildings crafted with precision.</p>
+            <!-- Category Pills -->
+            <div class="gl-cat-pills">
+                <a href="#houses" class="gl-pill" data-magnetic>
+                    <span class="gl-pill-icon">🏠</span>
+                    <span>Houses</span>
+                    <span class="gl-pill-count">7</span>
+                </a>
+                <a href="#interiors" class="gl-pill" data-magnetic>
+                    <span class="gl-pill-icon">🛋️</span>
+                    <span>Interiors</span>
+                    <span class="gl-pill-count">3</span>
+                </a>
+                <a href="#schools" class="gl-pill" data-magnetic>
+                    <span class="gl-pill-icon">🏫</span>
+                    <span>Schools</span>
+                    <span class="gl-pill-count">1</span>
+                </a>
+            </div>
+        </div>
+        <div class="gl-scroll-hint">
+            <div class="gl-scroll-mouse">
+                <div class="gl-scroll-dot"></div>
+            </div>
+            <span>Scroll to Explore</span>
         </div>
     </header>
 
-    <!-- HOUSES SECTION -->
-    <section id="houses" class="gallery-section section">
+    <!-- ============ HOUSES SECTION ============ -->
+    <section id="houses" class="gl-section">
+        <div class="gl-section-bg-text">HOUSES</div>
         <div class="container">
-            <div class="section-header">
-                <h2 class="section-title reveal-up">Residential <em>Homes</em></h2>
+            <div class="gl-section-header">
+                <div class="gl-section-num">01</div>
+                <div>
+                    <div class="section-label"><span class="label-line"></span><span>Residential</span></div>
+                    <h2 class="section-title gl-reveal">Residential <em>Homes</em></h2>
+                </div>
             </div>
-            <div class="projects-grid" style="display:grid; opacity:1; visibility:visible;">
-                <div class="project-card reveal-up">
-                    <div class="project-image-wrap">
-                        <img src="assets/images/Houses/IMG-20260627-WA0033.jpg" alt="House Project" class="project-image">
-                        <div class="project-overlay"><h3 class="project-name">Premium Villa</h3><p class="project-location">Delhi NCR</p></div>
+            <div class="gl-grid">
+                <div class="gl-card gl-card-lg gl-reveal" data-tilt>
+                    <div class="gl-card-inner">
+                        <div class="gl-card-img-wrap">
+                            <img src="assets/images/Houses/IMG-20260627-WA0033.jpg" alt="Premium Villa - Delhi NCR" class="gl-card-img" loading="lazy">
+                            <div class="gl-card-shine"></div>
+                        </div>
+                        <div class="gl-card-info">
+                            <span class="gl-card-tag">Featured</span>
+                            <h3>Premium Villa</h3>
+                            <p>Delhi NCR</p>
+                        </div>
+                        <div class="gl-card-glow"></div>
                     </div>
                 </div>
-                <div class="project-card reveal-up">
-                    <div class="project-image-wrap">
-                        <img src="assets/images/Houses/home1.jpeg" alt="House Project" class="project-image">
-                        <div class="project-overlay"><h3 class="project-name">Modern Residence</h3><p class="project-location">Chandigarh</p></div>
+                <div class="gl-card gl-reveal" data-tilt>
+                    <div class="gl-card-inner">
+                        <div class="gl-card-img-wrap">
+                            <img src="assets/images/Houses/home1.jpeg" alt="Modern Residence - Dehradun" class="gl-card-img" loading="lazy">
+                            <div class="gl-card-shine"></div>
+                        </div>
+                        <div class="gl-card-info">
+                            <h3>Modern Residence</h3>
+                            <p>Dehradun</p>
+                        </div>
+                        <div class="gl-card-glow"></div>
                     </div>
                 </div>
-                <div class="project-card reveal-up">
-                    <div class="project-image-wrap">
-                        <img src="assets/images/Houses/IMG-20260627-WA0034.jpg" alt="House Project" class="project-image">
-                        <div class="project-overlay"><h3 class="project-name">Luxury Architecture</h3><p class="project-location">Mumbai, MH</p></div>
+                <div class="gl-card gl-reveal" data-tilt>
+                    <div class="gl-card-inner">
+                        <div class="gl-card-img-wrap">
+                            <img src="assets/images/Houses/IMG-20260627-WA0034.jpg" alt="Luxury Architecture - Dehradun" class="gl-card-img" loading="lazy">
+                            <div class="gl-card-shine"></div>
+                        </div>
+                        <div class="gl-card-info">
+                            <h3>Luxury Architecture</h3>
+                            <p>Dehradun</p>
+                        </div>
+                        <div class="gl-card-glow"></div>
                     </div>
                 </div>
-                <div class="project-card reveal-up">
-                    <div class="project-image-wrap">
-                        <img src="assets/images/Houses/IMG-20260627-WA0058.jpg" alt="House Project" class="project-image">
-                        <div class="project-overlay"><h3 class="project-name">Elegant Exterior</h3><p class="project-location">Pune, MH</p></div>
+                <div class="gl-card gl-reveal" data-tilt>
+                    <div class="gl-card-inner">
+                        <div class="gl-card-img-wrap">
+                            <img src="assets/images/Houses/IMG-20260627-WA0058.jpg" alt="Elegant Exterior - Dehradun" class="gl-card-img" loading="lazy">
+                            <div class="gl-card-shine"></div>
+                        </div>
+                        <div class="gl-card-info">
+                            <h3>Elegant Exterior</h3>
+                            <p>Dehradun</p>
+                        </div>
+                        <div class="gl-card-glow"></div>
                     </div>
                 </div>
-                <div class="project-card reveal-up">
-                    <div class="project-image-wrap">
-                        <img src="assets/images/Houses/hopuse2.jpeg" alt="House Project" class="project-image">
-                        <div class="project-overlay"><h3 class="project-name">Independent Villa</h3><p class="project-location">Jaipur, RJ</p></div>
+                <div class="gl-card gl-card-lg gl-reveal" data-tilt>
+                    <div class="gl-card-inner">
+                        <div class="gl-card-img-wrap">
+                            <img src="assets/images/Houses/hopuse2.jpeg" alt="Independent Villa - Dehradun" class="gl-card-img" loading="lazy">
+                            <div class="gl-card-shine"></div>
+                        </div>
+                        <div class="gl-card-info">
+                            <h3>Independent Villa</h3>
+                            <p>Dehradun</p>
+                        </div>
+                        <div class="gl-card-glow"></div>
                     </div>
                 </div>
-                <div class="project-card reveal-up">
-                    <div class="project-image-wrap">
-                        <img src="assets/images/Houses/house3.jpeg" alt="House Project" class="project-image">
-                        <div class="project-overlay"><h3 class="project-name">Luxury Home</h3><p class="project-location">Bangalore, KA</p></div>
+                <div class="gl-card gl-reveal" data-tilt>
+                    <div class="gl-card-inner">
+                        <div class="gl-card-img-wrap">
+                            <img src="assets/images/Houses/house3.jpeg" alt="Luxury Home - Dehradun" class="gl-card-img" loading="lazy">
+                            <div class="gl-card-shine"></div>
+                        </div>
+                        <div class="gl-card-info">
+                            <h3>Luxury Home</h3>
+                            <p>Dehradun</p>
+                        </div>
+                        <div class="gl-card-glow"></div>
                     </div>
                 </div>
-                <div class="project-card reveal-up">
-                    <div class="project-image-wrap">
-                        <img src="assets/images/Houses/1782506436758.jpeg" alt="House Project" class="project-image">
-                        <div class="project-overlay"><h3 class="project-name">Residential Complex</h3><p class="project-location">Dehradun</p></div>
+                <div class="gl-card gl-reveal" data-tilt>
+                    <div class="gl-card-inner">
+                        <div class="gl-card-img-wrap">
+                            <img src="assets/images/Houses/1782506436758.jpeg" alt="Residential Complex - Dehradun" class="gl-card-img" loading="lazy">
+                            <div class="gl-card-shine"></div>
+                        </div>
+                        <div class="gl-card-info">
+                            <h3>Residential Complex</h3>
+                            <p>Dehradun</p>
+                        </div>
+                        <div class="gl-card-glow"></div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- INTERIORS SECTION -->
-    <section id="interiors" class="gallery-section section" style="background: var(--bg2);">
+    <!-- ============ INTERIORS SECTION ============ -->
+    <section id="interiors" class="gl-section gl-section-alt">
+        <div class="gl-section-bg-text">INTERIORS</div>
         <div class="container">
-            <div class="section-header">
-                <h2 class="section-title reveal-up">Premium <em>Interiors</em></h2>
+            <div class="gl-section-header">
+                <div class="gl-section-num">02</div>
+                <div>
+                    <div class="section-label"><span class="label-line"></span><span>Design</span></div>
+                    <h2 class="section-title gl-reveal">Premium <em>Interiors</em></h2>
+                </div>
             </div>
-            <div class="projects-grid" style="display:grid; opacity:1; visibility:visible;">
-                <div class="project-card reveal-up">
-                    <div class="project-image-wrap">
-                        <img src="assets/images/Interior/interior1.jpeg" alt="Interior Project" class="project-image">
-                        <div class="project-overlay"><h3 class="project-name">Premium Living Room</h3><p class="project-location">Mumbai, MH</p></div>
+            <div class="gl-grid">
+                <div class="gl-card gl-card-lg gl-reveal" data-tilt>
+                    <div class="gl-card-inner">
+                        <div class="gl-card-img-wrap">
+                            <img src="assets/images/Interior/interior1.jpeg" alt="Premium Living Room" class="gl-card-img" loading="lazy">
+                            <div class="gl-card-shine"></div>
+                        </div>
+                        <div class="gl-card-info">
+                            <span class="gl-card-tag">Featured</span>
+                            <h3>Premium Living Room</h3>
+                            <p>Dehradun</p>
+                        </div>
+                        <div class="gl-card-glow"></div>
                     </div>
                 </div>
-                <div class="project-card reveal-up">
-                    <div class="project-image-wrap">
-                        <img src="assets/images/Interior/interior2.jpeg" alt="Interior Project" class="project-image">
-                        <div class="project-overlay"><h3 class="project-name">Modern Kitchen</h3><p class="project-location">Delhi NCR</p></div>
+                <div class="gl-card gl-reveal" data-tilt>
+                    <div class="gl-card-inner">
+                        <div class="gl-card-img-wrap">
+                            <img src="assets/images/Interior/interior2.jpeg" alt="Modern Kitchen Design" class="gl-card-img" loading="lazy">
+                            <div class="gl-card-shine"></div>
+                        </div>
+                        <div class="gl-card-info">
+                            <h3>Modern Kitchen</h3>
+                            <p>Dehradun</p>
+                        </div>
+                        <div class="gl-card-glow"></div>
                     </div>
                 </div>
-                <div class="project-card reveal-up">
-                    <div class="project-image-wrap">
-                        <img src="assets/images/Interior/interiro3.jpeg" alt="Interior Project" class="project-image">
-                        <div class="project-overlay"><h3 class="project-name">Bedroom Interior</h3><p class="project-location">Dehradun</p></div>
+                <div class="gl-card gl-reveal" data-tilt>
+                    <div class="gl-card-inner">
+                        <div class="gl-card-img-wrap">
+                            <img src="assets/images/Interior/interiro3.jpeg" alt="Bedroom Interior Design" class="gl-card-img" loading="lazy">
+                            <div class="gl-card-shine"></div>
+                        </div>
+                        <div class="gl-card-info">
+                            <h3>Bedroom Interior</h3>
+                            <p>Dehradun</p>
+                        </div>
+                        <div class="gl-card-glow"></div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SCHOOLS SECTION -->
-    <section id="schools" class="gallery-section section">
+    <!-- ============ SCHOOLS SECTION ============ -->
+    <section id="schools" class="gl-section">
+        <div class="gl-section-bg-text">SCHOOLS</div>
         <div class="container">
-            <div class="section-header">
-                <h2 class="section-title reveal-up">Schools &amp; <em>Institutes</em></h2>
+            <div class="gl-section-header">
+                <div class="gl-section-num">03</div>
+                <div>
+                    <div class="section-label"><span class="label-line"></span><span>Institutional</span></div>
+                    <h2 class="section-title gl-reveal">Schools &amp; <em>Institutes</em></h2>
+                </div>
             </div>
-            <div class="projects-grid" style="display:grid; opacity:1; visibility:visible;">
-                <div class="project-card reveal-up">
-                    <div class="project-image-wrap">
-                        <img src="assets/images/Schools/school1.jpeg" alt="School Project" class="project-image">
-                        <div class="project-overlay"><h3 class="project-name">Educational Institute</h3><p class="project-location">Pune, MH</p></div>
+            <div class="gl-grid">
+                <div class="gl-card gl-card-lg gl-reveal" data-tilt>
+                    <div class="gl-card-inner">
+                        <div class="gl-card-img-wrap">
+                            <img src="assets/images/Schools/school1.jpeg" alt="Educational Institute" class="gl-card-img" loading="lazy">
+                            <div class="gl-card-shine"></div>
+                        </div>
+                        <div class="gl-card-info">
+                            <span class="gl-card-tag">Featured</span>
+                            <h3>Educational Institute</h3>
+                            <p>Dehradun</p>
+                        </div>
+                        <div class="gl-card-glow"></div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- FOOTER (Simplified) -->
+    <!-- LIGHTBOX MODAL -->
+    <div class="gl-lightbox" id="gl-lightbox">
+        <button class="gl-lb-close" id="gl-lb-close">&times;</button>
+        <button class="gl-lb-prev" id="gl-lb-prev">&#10094;</button>
+        <button class="gl-lb-next" id="gl-lb-next">&#10095;</button>
+        <div class="gl-lb-content">
+            <img src="" alt="" id="gl-lb-img" class="gl-lb-img">
+            <div class="gl-lb-caption" id="gl-lb-caption"></div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
     <footer class="footer">
         <div class="container">
             <div class="footer-bottom" style="border-top:none; padding-top:20px;">
@@ -149,9 +292,52 @@
         </div>
     </footer>
 
+    <!-- WHATSAPP QUOTE MODAL -->
+    <div class="wa-modal-overlay" id="wa-modal">
+        <div class="wa-modal-content">
+            <button class="wa-close" id="wa-close">&times;</button>
+            <div class="wa-header">
+                <h3>Get a Custom Quote</h3>
+                <p>Send details directly to our Project Manager via WhatsApp</p>
+            </div>
+            <form id="wa-form" class="wa-form">
+                <div class="wa-group">
+                    <label>What are you looking to build?</label>
+                    <select id="wa-project-type" required>
+                        <option value="" disabled selected>Select an option</option>
+                        <option value="Residential Home">Residential Home</option>
+                        <option value="Commercial Building">Commercial Building</option>
+                        <option value="School/Educational">School/Educational</option>
+                        <option value="Office Space">Office Space</option>
+                        <option value="Hospital/Clinic">Hospital/Clinic</option>
+                        <option value="Renovation">Renovation</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="wa-group">
+                    <label>Your Name</label>
+                    <input type="text" id="wa-name" required placeholder="Enter your name">
+                </div>
+                <div class="wa-group">
+                    <label>Location (City/Area)</label>
+                    <input type="text" id="wa-location" required placeholder="Where is the project?">
+                </div>
+                <div class="wa-group">
+                    <label>Any specific requirements?</label>
+                    <textarea id="wa-details" rows="3" placeholder="Briefly describe what you need..."></textarea>
+                </div>
+                <button type="submit" class="wa-submit-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                    Send to WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- SCRIPTS -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
     <script src="script.js"></script>
+    <script src="gallery-script.js"></script>
 </body>
 </html>

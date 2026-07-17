@@ -1,5 +1,8 @@
 // ===== GSAP & PLUGINS =====
-gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+gsap.registerPlugin(ScrollTrigger);
+if (typeof ScrollToPlugin !== 'undefined') {
+  gsap.registerPlugin(ScrollToPlugin);
+}
 
 // ===== CUSTOM CURSOR =====
 const cursor = document.getElementById('cursor');
@@ -25,6 +28,14 @@ function initPreloader() {
     initScrollAnimations();
     return;
   }
+
+  // Skip preloader if already seen this session (e.g. coming back from gallery)
+  if (sessionStorage.getItem('nmc_preloader_shown')) {
+    preloader.style.display = 'none';
+    initHeroAnimation();
+    initScrollAnimations();
+    return;
+  }
   
   const tl = gsap.timeline();
   tl.to('.preloader-letter', {
@@ -43,6 +54,7 @@ function initPreloader() {
     yPercent: -100, duration: 1, ease: 'power4.inOut',
     onComplete: () => {
       document.getElementById('preloader').style.display = 'none';
+      sessionStorage.setItem('nmc_preloader_shown', 'true');
       initHeroAnimation();
       initScrollAnimations();
     }
@@ -301,15 +313,27 @@ function createParticles() {
   document.querySelector('.prj-prev')?.addEventListener('click', () => goTo(current - 1));
   resetProgress();
 
+  // Make entire slide clickable - navigate to its gallery link
+  slides.forEach(slide => {
+    slide.style.cursor = 'pointer';
+    slide.addEventListener('click', (e) => {
+      // Don't navigate if clicking on the button itself (it already navigates)
+      if (e.target.closest('.prj-slide-btn')) return;
+      const link = slide.querySelector('.prj-slide-btn');
+      if (link) window.location.href = link.getAttribute('href');
+    });
+  });
 
 })();
 
 // ===== TESTIMONIAL SWIPER =====
-new Swiper('.testimonial-swiper', {
-  slidesPerView: 1, spaceBetween: 28, loop: true, autoplay: { delay: 4000, disableOnInteraction: false },
-  pagination: { el: '.swiper-pagination', clickable: true },
-  breakpoints: { 768: { slidesPerView: 2 }, 1200: { slidesPerView: 3 } }
-});
+if (typeof Swiper !== 'undefined' && document.querySelector('.testimonial-swiper')) {
+  new Swiper('.testimonial-swiper', {
+    slidesPerView: 1, spaceBetween: 28, loop: true, autoplay: { delay: 4000, disableOnInteraction: false },
+    pagination: { el: '.swiper-pagination', clickable: true },
+    breakpoints: { 768: { slidesPerView: 2 }, 1200: { slidesPerView: 3 } }
+  });
+}
 
 // ===== 3D TILT CARDS =====
 document.querySelectorAll('[data-tilt]').forEach(card => {

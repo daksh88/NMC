@@ -195,6 +195,11 @@ body:has(a:hover) .cursor-follower,body:has(button:hover) .cursor-follower{width
 .prj-counter{position:absolute;top:28px;right:60px;z-index:5;font-family:var(--font-head);font-size:14px;color:rgba(255,255,255,.5);letter-spacing:2px}
 .prj-counter span:first-child{color:var(--gold);font-size:20px;font-weight:700}
 
+/* View More Button */
+.prj-view-more{display:flex;justify-content:center;margin-top:40px}
+.prj-view-more-btn{display:inline-flex;align-items:center;gap:12px;background:transparent;border:1.5px solid rgba(200,169,126,.4);color:var(--gold);padding:16px 40px;border-radius:100px;font-family:var(--font-accent);font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;transition:all .4s cubic-bezier(.22,1,.36,1);text-decoration:none}
+.prj-view-more-btn:hover{background:var(--gold);color:var(--bg);border-color:var(--gold);transform:scale(1.05);gap:18px}
+
 /* ===== FOUNDER ===== */
 .founder-section{padding:100px 0;background:var(--bg2)}
 .founder-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
