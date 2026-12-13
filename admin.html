@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Add a project image to the Nautiyal Modern Constructions public gallery.">
+    <title>Upload to Gallery | Nautiyal Modern Constructions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Outfit:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <nav id="navbar" class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo" aria-label="NMC home">
+                <span class="logo-n">N</span><span class="logo-m">M</span><span class="logo-c">C</span>
+            </a>
+            <div class="nav-links" style="display:flex;">
+                <a href="gallery.html" class="nav-link">&larr; Back to Gallery</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="upload-page">
+        <section class="upload-panel">
+            <p class="upload-eyebrow">NMC PORTFOLIO</p>
+            <h1>Upload to the <span>Gallery</span></h1>
+            <p class="upload-intro">Choose the gallery section for your project image, or create a new heading.</p>
+
+            <div class="upload-notice" role="note">
+                No login is required. Images submitted here are public and appear in the gallery immediately.
+            </div>
+            <p class="upload-status" id="upload-status" role="status" aria-live="polite"></p>
+
+            <form id="gallery-upload-form">
+                <label class="upload-field">
+                    <span>Gallery section</span>
+                    <select id="gallery-category" required>
+                        <option value="houses">Residential Homes</option>
+                        <option value="interiors">Premium Interiors</option>
+                        <option value="schools">Schools &amp; Institutes</option>
+                        <option value="__new__">＋ Create a new heading</option>
+                    </select>
+                </label>
+
+                <label class="upload-field" id="new-category-field" hidden>
+                    <span>New heading</span>
+                    <input id="new-category-name" type="text" maxlength="60" placeholder="e.g. Commercial Projects">
+                </label>
+
+                <label class="upload-field">
+                    <span>Project title</span>
+                    <input id="gallery-title" type="text" maxlength="80" placeholder="e.g. Modern Residence" required>
+                </label>
+
+                <label class="upload-field">
+                    <span>Location <small>(optional)</small></span>
+                    <input id="gallery-location" type="text" maxlength="80" placeholder="e.g. Dehradun">
+                </label>
+
+                <label class="upload-field">
+                    <span>Image <small>(JPG, PNG or WebP; up to 5 MB)</small></span>
+                    <input id="gallery-image" type="file" accept="image/jpeg,image/png,image/webp" required>
+                </label>
+                <div class="upload-preview" id="upload-preview" hidden>
+                    <img id="preview-image" alt="Selected image preview">
+                </div>
+
+                <button class="upload-submit" id="upload-submit" type="submit" disabled>Upload image</button>
+            </form>
+
+            <details class="supabase-setup">
+                <summary>First-time setup: connect Supabase</summary>
+                <ol>
+                    <li>Create a Supabase project and open its SQL Editor.</li>
+                    <li>Copy all of <code>supabase-setup.sql</code> into the SQL Editor and run it.</li>
+                    <li>In Project Settings &rarr; API, copy the Project URL and publishable key into <code>supabase-config.js</code>. The older anon key also works; never use a secret or service_role key here.</li>
+                    <li>Deploy the updated website over HTTPS. Uploads and new headings will then appear in the gallery.</li>
+                </ol>
+                <p>These are public uploads, not a private admin area. The setup limits each image to 5 MB and allows only JPG, PNG or WebP. Anyone can still submit content, so check usage regularly.</p>
+            </details>
+        </section>
+    </main>
+
+    <script type="module" src="gallery-admin.js"></script>
+</body>
+</html>

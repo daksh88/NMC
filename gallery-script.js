@@ -164,6 +164,11 @@
         card.addEventListener('click', () => openLightbox(idx));
     });
 
+    window.addGalleryLightboxItem = (card, item) => {
+        const index = allImages.push(item) - 1;
+        card.addEventListener('click', () => openLightbox(index));
+    };
+
     if (lbClose) lbClose.addEventListener('click', closeLightbox);
     if (lbPrev) lbPrev.addEventListener('click', (e) => {
         e.stopPropagation();
