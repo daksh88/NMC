@@ -104,7 +104,7 @@ document.querySelectorAll('.mobile-link').forEach(link => {
 });
 
 // Smooth scroll for nav links
-document.querySelectorAll('a[href^="#"]').forEach(a => {
+document.querySelectorAll('a[href^="#"]:not([data-open-whatsapp-modal])').forEach(a => {
   a.addEventListener('click', e => {
     e.preventDefault();
     const target = document.querySelector(a.getAttribute('href'));
@@ -348,15 +348,6 @@ document.querySelectorAll('[data-tilt]').forEach(card => {
   });
 });
 
-// ===== FORM SUBMIT =====
-document.getElementById('contact-form')?.addEventListener('submit', e => {
-  e.preventDefault();
-  const btn = e.target.querySelector('.form-submit span');
-  btn.textContent = 'Sent Successfully!';
-  gsap.from(btn, { scale: 0.8, duration: 0.4, ease: 'back.out(1.7)' });
-  setTimeout(() => { btn.textContent = 'Send Message'; e.target.reset(); }, 3000);
-});
-
 // ===== CINEMATIC PLAY =====
 (function(){
   const overlay = document.getElementById('cine-play-overlay');
@@ -376,36 +367,55 @@ document.getElementById('contact-form')?.addEventListener('submit', e => {
   const btn = document.getElementById('nav-cta-btn');
   const closeBtn = document.getElementById('wa-close');
   const form = document.getElementById('wa-form');
+  const openTriggers = document.querySelectorAll('[data-open-whatsapp-modal]');
 
   if(!modal || !btn || !form) return;
 
-  btn.addEventListener('click', (e) => {
-    e.preventDefault();
+  function openModal(e) {
+    if (e) e.preventDefault();
     modal.classList.add('active');
-  });
+    document.body.style.overflow = 'hidden';
+  }
 
-  closeBtn.addEventListener('click', () => {
+  function closeModal() {
     modal.classList.remove('active');
-  });
+    document.body.style.overflow = '';
+  }
+
+  btn.addEventListener('click', openModal);
+  openTriggers.forEach(trigger => trigger.addEventListener('click', openModal));
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
 
   modal.addEventListener('click', (e) => {
-    if(e.target === modal) modal.classList.remove('active');
+    if(e.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
   });
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     
     const projectType = document.getElementById('wa-project-type').value;
-    const name = document.getElementById('wa-name').value;
-    const location = document.getElementById('wa-location').value;
-    const details = document.getElementById('wa-details').value;
+    const name = document.getElementById('wa-name').value.trim();
+    const location = document.getElementById('wa-location').value.trim();
+    const details = document.getElementById('wa-details').value.trim();
 
-    const message = `*New Quote Request* %0A%0A*Name:* ${name}%0A*Project Type:* ${projectType}%0A*Location:* ${location}%0A*Details:* ${details ? details : 'None provided'}`;
-    
-    const waUrl = `https://wa.me/917300917415?text=${message}`;
-    window.open(waUrl, '_blank');
-    
-    modal.classList.remove('active');
+    const message = [
+      '*New Quote Request*',
+      '',
+      `*Name:* ${name}`,
+      `*Project Type:* ${projectType}`,
+      `*Location:* ${location}`,
+      `*Details:* ${details || 'None provided'}`
+    ].join('\n');
+
+    const waUrl = `https://wa.me/917300917415?text=${encodeURIComponent(message)}`;
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+    closeModal();
     form.reset();
   });
 })();
