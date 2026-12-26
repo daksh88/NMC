@@ -79,6 +79,27 @@ with check (
 grant select, insert on public.gallery_categories to anon, authenticated;
 grant select, insert on public.gallery_items to anon, authenticated;
 
+drop policy if exists "Gallery admins can delete gallery items" on public.gallery_items;
+create policy "Gallery admins can delete gallery items"
+on public.gallery_items for delete
+to authenticated
+using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
+revoke delete on public.gallery_items from public, anon;
+grant delete on public.gallery_items to authenticated;
+
+drop policy if exists "Gallery admins can delete gallery images" on storage.objects;
+create policy "Gallery admins can delete gallery images"
+on storage.objects for delete
+to authenticated
+using (
+  bucket_id = 'gallery'
+  and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+);
+
+grant delete on storage.objects to authenticated;
+revoke delete on storage.objects from public, anon;
+
 do $$
 begin
   if not exists (

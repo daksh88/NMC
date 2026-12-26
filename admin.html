@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Add a project image to the Nautiyal Modern Constructions public gallery.">
-    <title>Upload to Gallery | Nautiyal Modern Constructions</title>
+    <meta name="description" content="Manage project images in the Nautiyal Modern Constructions gallery.">
+    <title>Gallery Admin | Nautiyal Modern Constructions</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Outfit:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@
     <main class="upload-page">
         <section class="upload-panel">
             <p class="upload-eyebrow">NMC PORTFOLIO</p>
-            <h1>Upload to the <span>Gallery</span></h1>
+            <h1>Gallery <span>Admin</span></h1>
             <p class="upload-intro">Choose the gallery section for your project image, or create a new heading.</p>
 
             <div class="upload-notice" role="note">
@@ -77,10 +77,46 @@
                     <li>Create a Supabase project and open its SQL Editor.</li>
                     <li>Copy all of <code>supabase-setup.sql</code> into the SQL Editor and run it.</li>
                     <li>In Project Settings &rarr; API, copy the Project URL and publishable key into <code>supabase-config.js</code>. The older anon key also works; never use a secret or service_role key here.</li>
+                    <li>To enable photo deletion, create an admin user under Authentication &rarr; Users. Then set that user's trusted <code>app_metadata.role</code> to <code>admin</code> (for example, run <code>update auth.users set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb where email = 'admin@example.com';</code> in the SQL Editor). Sign in below with that user's credentials.</li>
                     <li>Deploy the updated website over HTTPS. Uploads and new headings will then appear in the gallery.</li>
                 </ol>
-                <p>These are public uploads, not a private admin area. The setup limits each image to 5 MB and allows only JPG, PNG or WebP. Anyone can still submit content, so check usage regularly.</p>
+                <p>Uploads are public and anyone can submit images. Deleting gallery photos is restricted to signed-in users whose trusted app metadata has the admin role. The setup limits each image to 5 MB and allows only JPG, PNG or WebP.</p>
             </details>
+        </section>
+
+        <section class="upload-panel gallery-management" aria-labelledby="manage-gallery-title">
+            <p class="upload-eyebrow">PHOTO MANAGEMENT</p>
+            <h2 id="manage-gallery-title">Delete Gallery <span>Photos</span></h2>
+            <p class="upload-intro">Sign in as an admin to view every gallery photo, select the ones to remove, and delete them.</p>
+            <p class="upload-status" id="admin-status" role="status" aria-live="polite"></p>
+
+            <form id="admin-login-form">
+                <label class="upload-field">
+                    <span>Admin email</span>
+                    <input id="admin-email" type="email" autocomplete="username" placeholder="admin@example.com" required>
+                </label>
+                <label class="upload-field">
+                    <span>Password</span>
+                    <input id="admin-password" type="password" autocomplete="current-password" required>
+                </label>
+                <button class="upload-submit" id="admin-login-submit" type="submit" disabled>Sign in to manage photos</button>
+            </form>
+
+            <div class="admin-session" id="admin-session" hidden>
+                <span id="admin-account-label"></span>
+                <button class="gallery-action" id="admin-sign-out" type="button">Sign out</button>
+            </div>
+
+            <div id="admin-gallery-tools" hidden>
+                <div class="gallery-actions">
+                    <button class="gallery-action" id="gallery-refresh" type="button">Refresh photos</button>
+                    <button class="gallery-action" id="gallery-select-all" type="button">Select all</button>
+                    <button class="gallery-action" id="gallery-clear-selection" type="button">Clear selection</button>
+                    <button class="upload-submit gallery-delete-submit" id="gallery-delete-selected" type="button" disabled>Delete selected (0)</button>
+                </div>
+                <div class="gallery-delete-grid" id="gallery-delete-grid"></div>
+                <p class="gallery-empty" id="gallery-empty" hidden>No photos are currently in the gallery.</p>
+            </div>
         </section>
     </main>
 

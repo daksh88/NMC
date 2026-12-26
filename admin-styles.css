@@ -37,6 +37,18 @@
     color: var(--gold);
 }
 
+.upload-panel h2 {
+    margin-bottom: 12px;
+    color: var(--white);
+    font-family: var(--font-head);
+    font-size: clamp(30px, 6vw, 44px);
+    line-height: 1.1;
+}
+
+.upload-panel h2 span {
+    color: var(--gold);
+}
+
 .upload-intro,
 .supabase-setup,
 .upload-notice {
@@ -61,6 +73,129 @@
 
 .upload-status[data-error="true"] {
     color: #ff9a8b;
+}
+
+.gallery-management {
+    margin: 32px auto 0;
+}
+
+.admin-session {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 18px 0;
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.admin-session[hidden],
+#admin-gallery-tools[hidden] {
+    display: none;
+}
+
+.gallery-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.gallery-action {
+    min-height: 42px;
+    padding: 9px 14px;
+    border: 1px solid rgba(200, 169, 126, 0.45);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--white);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gallery-action:hover:not(:disabled) {
+    background: rgba(200, 169, 126, 0.12);
+}
+
+.gallery-action:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.gallery-actions .gallery-delete-submit {
+    width: auto;
+    min-height: 42px;
+    margin: 0 0 0 auto;
+    padding: 9px 16px;
+    background: #a33b31;
+    color: #fff;
+}
+
+.gallery-delete-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 14px;
+}
+
+.gallery-delete-card {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background: #111;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.gallery-delete-card.selected {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.gallery-delete-card input {
+    position: absolute;
+    z-index: 1;
+    top: 10px;
+    left: 10px;
+    width: 22px;
+    height: 22px;
+    accent-color: var(--gold);
+    cursor: pointer;
+}
+
+.gallery-delete-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #080808;
+    object-fit: cover;
+}
+
+.gallery-delete-details {
+    display: grid;
+    gap: 4px;
+    padding: 11px 12px 13px;
+    color: var(--gray);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.gallery-delete-details strong {
+    color: var(--white);
+    font-size: 14px;
+}
+
+.gallery-empty {
+    padding: 26px 0;
+    color: var(--gray);
+    text-align: center;
+}
+
+.gallery-empty[hidden] {
+    display: none;
 }
 
 .upload-field {
@@ -184,5 +319,15 @@
 
     .upload-panel {
         border-radius: 18px;
+    }
+
+    .gallery-actions .gallery-delete-submit {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .gallery-delete-grid {
+        grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+        gap: 10px;
     }
 }
