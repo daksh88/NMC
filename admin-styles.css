@@ -1,3 +1,16 @@
+html,
+body,
+input,
+select {
+    cursor: auto;
+}
+
+a,
+button,
+summary {
+    cursor: pointer;
+}
+
 .upload-page {
     min-height: 100vh;
     padding: 150px 20px 80px;
